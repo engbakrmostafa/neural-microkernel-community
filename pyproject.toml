@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=77", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "neural-microkernel"
+version = "0.1.0"
+description = "Bounded-memory paging primitives for large model weights (community edition)"
+readme = "README.md"
+requires-python = ">=3.12"
+authors = [{name = "Bakr Mostafa"}]
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
+dependencies = []
+
+[project.optional-dependencies]
+cuda = ["torch>=2.5"]
+runtime = ["torch>=2.5", "transformers>=5"]
+dev = ["pytest>=8", "build>=1.2", "PyYAML>=6", "pip-licenses>=5"]
+
+[project.urls]
+Repository = "https://github.com/engbakrmostafa/neural-microkernel-community"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
